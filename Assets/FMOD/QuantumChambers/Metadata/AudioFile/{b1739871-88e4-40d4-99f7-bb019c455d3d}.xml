@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{b1739871-88e4-40d4-99f7-bb019c455d3d}">
+		<property name="assetPath">
+			<value>SFX/walking-in-heels-inside-268480.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>2.0038321995464852</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{84753a16-22bf-47f7-89d7-a32de6bc3686}</destination>
+		</relationship>
+	</object>
+</objects>

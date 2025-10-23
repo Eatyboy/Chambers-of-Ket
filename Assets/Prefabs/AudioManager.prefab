@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6754478614357448783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1953946200515132423}
+  - component: {fileID: 4592940286047415427}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1953946200515132423
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6754478614357448783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 25.25225, y: 0, z: 179.26294}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4592940286047415427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6754478614357448783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e83ccb67184d34e967c6c1e40d8d1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  titleScreenMusic:
+    Guid:
+      Data1: -278474813
+      Data2: 1121276763
+      Data3: -172968799
+      Data4: -489985267
+    Path: event:/Music/TitleTheme
+  gameplayMusic:
+    Guid:
+      Data1: 1593148178
+      Data2: 1144275865
+      Data3: -1183353949
+      Data4: -660753077
+    Path: event:/Music/GameplayTheme
+  uiClickSound:
+    Guid:
+      Data1: 1398506147
+      Data2: 1147801917
+      Data3: 367522717
+      Data4: 280834830
+    Path: event:/SFX/UIClick
+  uiHoverSound:
+    Guid:
+      Data1: 1416683650
+      Data2: 1119203206
+      Data3: -670348629
+      Data4: 1089541307
+    Path: event:/SFX/UIHover
+  doorSound:
+    Guid:
+      Data1: -1193726554
+      Data2: 1121512040
+      Data3: 535874217
+      Data4: 1007639886
+    Path: event:/SFX/Door
+  buttonClickSound:
+    Guid:
+      Data1: -679368483
+      Data2: 1267720815
+      Data3: 1091751324
+      Data4: 1099083466
+    Path: event:/SFX/ButtonPress
+  walkSound:
+    Guid:
+      Data1: -1334002107
+      Data2: 1132118691
+      Data3: -1554422376
+      Data4: 1511335909
+    Path: event:/SFX/Walking
+  leverSound:
+    Guid:
+      Data1: -1735480476
+      Data2: 1190138718
+      Data3: 350286472
+      Data4: -2078986355
+    Path: event:/SFX/Lever
+  ambientNoise:
+    Guid:
+      Data1: 381376699
+      Data2: 1340257673
+      Data3: 1338034612
+      Data4: -1307767677
+    Path: event:/Ambience/Ambiance
+  areBussesInitialized: 0

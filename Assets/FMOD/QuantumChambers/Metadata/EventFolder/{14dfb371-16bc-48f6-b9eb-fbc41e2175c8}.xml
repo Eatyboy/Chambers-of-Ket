@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EventFolder" id="{14dfb371-16bc-48f6-b9eb-fbc41e2175c8}">
+		<property name="name">
+			<value>Music</value>
+		</property>
+		<relationship name="folder">
+			<destination>{5a27ee28-b7dc-4d0f-b117-641f4e2494ba}</destination>
+		</relationship>
+	</object>
+</objects>
