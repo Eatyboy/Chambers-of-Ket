@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,7 +15,10 @@ public class PauseMenu : MonoBehaviour
     {
         if (Instance != null && Instance != this) Destroy(this);
         else Instance = this;
+    }
 
+    private void Start()
+    {
         UnpauseGame();
     }
 
@@ -60,8 +64,6 @@ public class PauseMenu : MonoBehaviour
 
     public void ExitToTitle()
     {
-        AudioManager.Instance.StopMusic();
-        AudioManager.Instance.StopAmbience();
-        SceneManager.LoadScene(0);
+        GameManager.ChangeScenes(Scenes.titleScreen).Forget();
     }
 }

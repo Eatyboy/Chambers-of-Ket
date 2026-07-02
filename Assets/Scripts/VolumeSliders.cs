@@ -1,4 +1,5 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,12 +12,12 @@ public class VolumeSliders : MonoBehaviour
 
     private void Awake()
     {
-        StartCoroutine(InitSliders());
+        InitSliders(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
-    private IEnumerator InitSliders()
+    private async UniTask InitSliders(CancellationToken ct = default)
     {
-        yield return new WaitUntil(() => AudioManager.Instance.areBussesInitialized);
+        await UniTask.WaitUntil(() => AudioManager.Instance.areBussesInitialized, cancellationToken: ct);
 
         masterSlider.value = AudioManager.Instance.masterVolume;
         musicSlider.value = AudioManager.Instance.musicVolume;

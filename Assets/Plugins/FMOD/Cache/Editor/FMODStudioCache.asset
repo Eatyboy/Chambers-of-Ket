@@ -42,7 +42,7 @@ MonoBehaviour:
   Path: Assets/FMOD/QuantumChambers/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638837786450677841
+  lastModified: 638967652942247784
   FileSizes:
   - Name: Desktop
     Value: 1388
@@ -62,7 +62,7 @@ MonoBehaviour:
   Path: Assets/FMOD/QuantumChambers/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638837786450664679
+  lastModified: 638967652942237749
   FileSizes:
   - Name: Desktop
     Value: 1524
@@ -101,7 +101,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -5875672537914965356}
   cacheVersion: 131847
-  cacheTime: 638837817479094068
+  cacheTime: 638967652942451317
   SerializableEventsDict:
   - key: event:/Music/GameplayTheme
     index: 0
@@ -217,7 +217,7 @@ MonoBehaviour:
   Path: Assets/FMOD/QuantumChambers/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638837817479094068
+  lastModified: 638967652942451317
   FileSizes:
   - Name: Desktop
     Value: 57568
@@ -237,7 +237,7 @@ MonoBehaviour:
   Path: Assets/FMOD/QuantumChambers/Build/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 638837786468388361
+  lastModified: 638967652942222722
   FileSizes:
   - Name: Desktop
     Value: 1258464
@@ -392,7 +392,7 @@ MonoBehaviour:
   Path: Assets/FMOD/QuantumChambers/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638837744614134954
+  lastModified: 638967652942441271
   FileSizes:
   - Name: Desktop
     Value: 3694240

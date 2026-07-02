@@ -1,9 +1,9 @@
-using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using FMOD.Studio;
 using FMODUnity;
+using Cysharp.Threading.Tasks;
 
 public class Player : MonoBehaviour
 {
@@ -39,7 +39,10 @@ public class Player : MonoBehaviour
         else Instance = this;
 
         ctrl = new();
+    }
 
+    private void Start()
+    {
         flashlight.enabled = flashlightOn;
         RenderSettings.ambientLight = flashlightOn 
             ? flashlightOnAmbientLight
@@ -156,13 +159,13 @@ public class Player : MonoBehaviour
             InteractPopup.Instance.ClosePopup();
         } else if (other.CompareTag("Entangleable") && other.GetComponentInParent<QuantumObject>() == currentEntangleable)
         {
-            StartCoroutine(Disentangle());
+            Disentangle().Forget();
         }
     }
 
-    private IEnumerator Disentangle()
+    private async UniTask Disentangle()
     {
-        yield return new WaitForEndOfFrame();
+        await UniTask.WaitForEndOfFrame();
         currentEntangleable = null;
     }
 

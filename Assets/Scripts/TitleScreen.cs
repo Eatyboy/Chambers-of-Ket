@@ -1,4 +1,5 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,21 +10,16 @@ public class TitleScreen : MonoBehaviour
     private void Awake()
     {
         Cursor.lockState = CursorLockMode.None;
-        CloseCredits();
-
-        StartCoroutine(StartTitleScreenMusic());
     }
 
-    private IEnumerator StartTitleScreenMusic()
+    private void Start()
     {
-        yield return new WaitForEndOfFrame();
-        StartCoroutine(AudioManager.Instance.InitializeMusic(AudioManager.Instance.titleScreenMusic));
+        CloseCredits();
     }
 
     public void StartGame()
     {
-        AudioManager.Instance.StopMusic();
-        SceneManager.LoadScene(1);
+        GameManager.ChangeScenes(Scenes.game).Forget();
     }
 
     public void OpenCredits()

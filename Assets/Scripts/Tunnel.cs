@@ -1,4 +1,5 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
 public class Tunnel : MonoBehaviour
@@ -9,15 +10,15 @@ public class Tunnel : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(CheckLightDistance());
+        CheckLightDistance(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
     // Update is called once per frame
-    private IEnumerator CheckLightDistance()
+    private async UniTask CheckLightDistance(CancellationToken ct = default)
     {
         while (true)
         {
-            yield return new WaitForSeconds(distanceCheckInterval);
+            await UniTask.WaitForSeconds(distanceCheckInterval, cancellationToken: ct);
 
             float distance = Vector3.Distance(transform.position, Player.Instance.transform.position);
             bool inRange = distance < minDistanceToDisableShadows;

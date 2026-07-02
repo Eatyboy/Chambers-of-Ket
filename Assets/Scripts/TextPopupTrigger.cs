@@ -1,4 +1,6 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
@@ -16,16 +18,16 @@ public class TextPopupTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!wasTriggered) StartCoroutine(ShowText());
+        if (!wasTriggered) ShowText(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
-    private IEnumerator ShowText()
+    private async UniTask ShowText(CancellationToken ct = default)
     {
         wasTriggered = true;
         text.gameObject.SetActive(true);
         text.text = message;
 
-        yield return new WaitForSeconds(duration);
+        await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: ct);
 
         text.gameObject.SetActive(false);
     }

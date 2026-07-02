@@ -1,4 +1,6 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
+using System;
+using System.Threading;
 using UnityEngine;
 
 public class Room : Interactable
@@ -30,7 +32,7 @@ public class Room : Interactable
 
     private void Start()
     {
-        StartCoroutine(CheckLightDistance());
+        CheckLightDistance(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
     public override void Interact(GameObject caller)
@@ -46,11 +48,11 @@ public class Room : Interactable
         }
     }
 
-    private IEnumerator CheckLightDistance()
+    private async UniTask CheckLightDistance(CancellationToken ct = default)
     {
         while (true)
         {
-            yield return new WaitForSeconds(distanceCheckInterval);
+            await UniTask.Delay(TimeSpan.FromSeconds(distanceCheckInterval), cancellationToken: ct);
             if (areCeilingLightsOn)
             {
                 float distance = Vector3.Distance(transform.position, Player.Instance.transform.position);

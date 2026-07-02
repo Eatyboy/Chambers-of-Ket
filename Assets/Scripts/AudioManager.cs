@@ -1,5 +1,5 @@
-using System.Collections;
-using System.IO;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
@@ -49,7 +49,7 @@ public class AudioManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        StartCoroutine(LoadBusses());
+        LoadBusses(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
     void Update()
@@ -63,9 +63,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public IEnumerator LoadBusses()
+    public async UniTask LoadBusses(CancellationToken ct = default)
     {
-        while (!RuntimeManager .HaveAllBanksLoaded) yield return null;
+        await UniTask.WaitUntil(() => !RuntimeManager.HaveAllBanksLoaded, cancellationToken: ct);
 
         masterBus = RuntimeManager.GetBus("bus:/");
         sfxBus = RuntimeManager.GetBus("bus:/SFX");
@@ -120,9 +120,9 @@ public class AudioManager : MonoBehaviour
         ambienceEventInstance.setPaused(!isAmbiencePaused);
     }
 
-    public IEnumerator InitializeMusic(EventReference music)
+    public async UniTask InitializeMusic(EventReference music, CancellationToken ct = default)
     {
-        yield return new WaitUntil(() => areBussesInitialized);
+        await UniTask.WaitUntil(() => areBussesInitialized, cancellationToken: ct);
 
         if (isMusicPlaying) StopMusic();
         musicEventInstance = CreateEventInstance(music);
@@ -130,9 +130,9 @@ public class AudioManager : MonoBehaviour
         isMusicPlaying = true;
     }
 
-    public IEnumerator InitializeAmbience(EventReference ambience)
+    public async UniTask InitializeAmbience(EventReference ambience, CancellationToken ct = default)
     {
-        yield return new WaitUntil(() => areBussesInitialized);
+        await UniTask.WaitUntil(() => areBussesInitialized, cancellationToken: ct);
 
         if (isAmbiencePlaying) StopAmbience();
         ambienceEventInstance = CreateEventInstance(ambience);

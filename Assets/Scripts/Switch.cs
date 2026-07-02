@@ -19,6 +19,8 @@ public class Switch : Interactable
         move_t = isOn ? 1.0f : 0.0f;
     }
 
+    private float ExpEaseIn(float x) => x == 0 ? 0 : Mathf.Pow(2, 10 * x - 10);
+
     private void Update()
     {
         if (isMoving)
@@ -27,7 +29,7 @@ public class Switch : Interactable
                 ? Time.deltaTime / timeToOn
                 : -Time.deltaTime / timeToOn;
             move_t = Mathf.Clamp01(move_t + deltaT);
-            lever.localRotation = Quaternion.Euler(Vector3.Lerp(offRotation, onRotation, move_t));
+            lever.localRotation = Quaternion.Euler(Vector3.Lerp(offRotation, onRotation, Mathf.SmoothStep(0, 1, move_t)));
             if (isOn && move_t >= 1.0f) isMoving = false;
             if (!isOn && move_t <= 0.0f) isMoving = false;
         }
